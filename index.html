@@ -112,307 +112,133 @@
       </div>
     </header>
 
-    <!-- 2027 pledge-drive feature: replaces the old moving ticker -->
-    <section class="pledge-feature" aria-label="2027 Time Pledge Drive">
-      <style>
-        .pledge-feature {
-          --pledge-blue: #285f98;
-          --pledge-blue-deep: #194a7c;
-          --pledge-blue-soft: #e8f2fb;
-          --pledge-ink: #244b70;
-          display: grid;
-          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-          gap: 20px;
-          width: min(100% - 40px, 1440px);
-          margin: 22px auto 30px;
-          align-items: stretch;
-          font-family:
-            -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
-            Arial, sans-serif;
-        }
+    <a
+      target="_blank"
+      href="./DAMP-PLUS-ChemicalEngineering"
+      class="ticker-banner-link"
+      aria-label="Express interest in DAMP+ session"
+    >
+      <div class="ticker-wrapper">
+        <style>
+          :root {
+            --accent-orange: #ce5a2b;
+            --accent-dark: #b84e24;
+            --text-white: #ffffff;
+            --font-serif: "Georgia", "Times New Roman", serif;
+            --font-sans:
+              -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+              Arial, sans-serif;
+          }
 
-        .pledge-drive-card,
-        .pledge-video-card {
-          min-width: 0;
-          min-height: 100%;
-          box-sizing: border-box;
-          border: 1px solid rgba(40, 95, 152, 0.16);
-          border-radius: 20px;
-          background: linear-gradient(145deg, #ffffff 0%, #f7fbff 100%);
-          box-shadow: 0 12px 34px rgba(28, 73, 116, 0.1);
-          overflow: hidden;
-        }
+          .ticker-banner-link {
+            display: block;
+            text-decoration: none;
+            width: 100%;
+            box-sizing: border-box;
+          }
 
-        .pledge-drive-card {
-          position: relative;
-          display: flex;
-          flex-direction: column;
-          justify-content: center;
-          padding: clamp(22px, 3vw, 38px);
-          isolation: isolate;
-        }
+          .ticker-wrapper {
+            width: 100%;
+            overflow: hidden;
+            background: linear-gradient(
+              135deg,
+              var(--accent-orange) 0%,
+              var(--accent-dark) 100%
+            );
+            border-radius: 12px;
+            padding: 14px 0;
+            box-shadow: 0 6px 20px rgba(206, 90, 43, 0.3);
+            display: flex;
+            align-items: center;
+            position: relative;
+            cursor: pointer;
+          }
 
-        .pledge-drive-card::before {
-          content: "";
-          position: absolute;
-          z-index: -1;
-          width: 250px;
-          height: 250px;
-          right: -105px;
-          top: -125px;
-          border-radius: 50%;
-          background: radial-gradient(
-            circle,
-            rgba(89, 153, 211, 0.16),
-            transparent 70%
-          );
-        }
+          .ticker-track {
+            display: flex;
+            width: max-content;
+            animation: scrollInfinite 20s linear infinite;
+          }
 
-        .pledge-drive-card::after {
-          content: "";
-          position: absolute;
-          z-index: -1;
-          width: 190px;
-          height: 190px;
-          left: -100px;
-          bottom: -120px;
-          border-radius: 50%;
-          background: radial-gradient(
-            circle,
-            rgba(40, 95, 152, 0.1),
-            transparent 72%
-          );
-        }
+          /* Pauses ticker smoothly on hover */
+          .ticker-banner-link:hover .ticker-track {
+            animation-play-state: paused;
+          }
 
-        .pledge-kicker {
-          display: inline-flex;
-          align-items: center;
-          align-self: flex-start;
-          gap: 8px;
-          margin: 0 0 17px;
-          padding: 7px 12px;
-          border: 1px solid rgba(40, 95, 152, 0.12);
-          border-radius: 999px;
-          background: var(--pledge-blue-soft);
-          color: var(--pledge-blue);
-          font-size: 12px;
-          font-weight: 800;
-          letter-spacing: 0.09em;
-          line-height: 1;
-        }
-
-        .pledge-kicker::before {
-          content: "";
-          width: 7px;
-          height: 7px;
-          border-radius: 50%;
-          background: #4a91ce;
-          box-shadow: 0 0 0 4px rgba(74, 145, 206, 0.13);
-        }
-
-        .pledge-drive-card h2 {
-          max-width: 700px;
-          margin: 0 0 13px;
-          color: var(--pledge-ink);
-          font-size: clamp(25px, 3vw, 37px);
-          font-weight: 750;
-          letter-spacing: -0.035em;
-          line-height: 1.16;
-        }
-
-        .pledge-description {
-          max-width: 690px;
-          margin: 0;
-          color: #35485b;
-          font-size: clamp(15px, 1.35vw, 18px);
-          line-height: 1.7;
-        }
-
-        .pledge-tagline {
-          margin: 20px 0 18px;
-          color: var(--pledge-blue);
-          font-size: clamp(17px, 1.7vw, 21px);
-          font-weight: 750;
-          line-height: 1.35;
-          text-align: center;
-        }
-
-        .pledge-action {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          gap: 6px;
-          min-height: 82px;
-          padding: 15px 20px;
-          border: 1px solid rgba(255, 255, 255, 0.18);
-          border-radius: 13px;
-          background: linear-gradient(
-            120deg,
-            var(--pledge-blue) 0%,
-            var(--pledge-blue-deep) 100%
-          );
-          box-shadow: 0 9px 22px rgba(40, 95, 152, 0.24);
-          color: #ffffff;
-          text-align: center;
-          text-decoration: none;
-          transition:
-            transform 180ms ease,
-            box-shadow 180ms ease,
-            filter 180ms ease;
-        }
-
-        .pledge-action:hover {
-          transform: translateY(-2px);
-          box-shadow: 0 13px 27px rgba(40, 95, 152, 0.3);
-          filter: brightness(1.06);
-        }
-
-        .pledge-action:focus-visible,
-        .pledge-video-card a:focus-visible {
-          outline: 3px solid #78b9ed;
-          outline-offset: 3px;
-        }
-
-        .pledge-action strong {
-          font-size: clamp(16px, 1.7vw, 20px);
-          font-weight: 800;
-          letter-spacing: 0.01em;
-        }
-
-        .pledge-action span {
-          font-size: 13px;
-          opacity: 0.94;
-        }
-
-        .pledge-video-card {
-          display: flex;
-          flex-direction: column;
-          padding: 14px;
-          background: linear-gradient(145deg, #f8fbff 0%, #eaf3fb 100%);
-        }
-
-        .pledge-video-heading {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 12px;
-          padding: 5px 5px 12px;
-        }
-
-        .pledge-video-heading h3 {
-          margin: 0;
-          color: var(--pledge-ink);
-          font-size: 16px;
-          font-weight: 750;
-        }
-
-        .pledge-video-label {
-          flex: 0 0 auto;
-          padding: 5px 9px;
-          border-radius: 999px;
-          background: #dcecf9;
-          color: var(--pledge-blue);
-          font-size: 10px;
-          font-weight: 800;
-          letter-spacing: 0.08em;
-          text-transform: uppercase;
-        }
-
-        .pledge-video-frame {
-          position: relative;
-          flex: 1;
-          min-height: 250px;
-          overflow: hidden;
-          border-radius: 13px;
-          background: #14283b;
-          box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
-        }
-
-        .pledge-video-frame video {
-          display: block;
-          width: 100%;
-          height: 100%;
-          min-height: 250px;
-          object-fit: cover;
-          background: #14283b;
-        }
-
-        .pledge-video-note {
-          margin: 10px 5px 1px;
-          color: #60758a;
-          font-size: 11px;
-          line-height: 1.45;
-        }
-
-        @media (max-width: 760px) {
-          .pledge-feature {
-            grid-template-columns: minmax(0, 1fr);
-            width: min(100% - 28px, 620px);
+          .ticker-item {
+            font-family: var(--font-serif);
+            font-size: clamp(15px, 2vw, 19px);
+            font-weight: 600;
+            color: var(--text-white);
+            white-space: nowrap;
+            padding: 0 32px;
+            display: inline-flex;
+            align-items: center;
             gap: 14px;
-            margin: 16px auto 24px;
           }
 
-          .pledge-drive-card {
-            padding: 23px 20px;
+          .click-badge {
+            background-color: #ffffff;
+            color: var(--accent-orange);
+            font-family: var(--font-sans);
+            font-size: 13px;
+            font-weight: 800;
+            padding: 6px 14px;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition:
+              transform 0.2s ease,
+              background-color 0.2s ease;
           }
 
-          .pledge-video-card {
-            min-height: 0;
+          .ticker-banner-link:hover .click-badge {
+            transform: scale(1.05);
+            background-color: #fff8f5;
           }
 
-          .pledge-video-frame,
-          .pledge-video-frame video {
-            min-height: 220px;
+          @keyframes scrollInfinite {
+            0% {
+              transform: translateX(0);
+            }
+            100% {
+              transform: translateX(-50%);
+            }
           }
-        }
+        </style>
 
-        @media (prefers-reduced-motion: reduce) {
-          .pledge-action {
-            transition: none;
-          }
-        }
-      </style>
-
-      <div class="pledge-drive-card">
-        <p class="pledge-kicker">2027 TIME PLEDGE DRIVE</p>
-        <h2>A New Year. A Fresh Start. A New Time Pledge Drive!</h2>
-        <p class="pledge-description">
-          As the previous pledge cycle comes to a close, we invite you to start
-          afresh and pledge your hours for 2027.
-        </p>
-        <p class="pledge-tagline">Reset. Recommit. Make an Impact.</p>
-        <a class="pledge-action" href="#contribute">
-          <strong>PLEDGE YOUR HOURS FOR 2027</strong>
-          <span>Join the TimeBank movement</span>
-        </a>
-      </div>
-
-      <div class="pledge-video-card">
-        <div class="pledge-video-heading">
-          <h3>Discover the TimeBank</h3>
-          <span class="pledge-video-label">Intro video</span>
+        <div class="ticker-track">
+          <div class="ticker-item">
+            🎓 Express your interest in our upcoming programme DAMP+
+            <span class="click-badge"
+              >Express your interest in DAMP+ &rarr;</span
+            >
+          </div>
+          <div class="ticker-item">
+            🎓 Express your interest in our upcoming programme DAMP+
+            <span class="click-badge"
+              >Express your interest in DAMP+ &rarr;</span
+            >
+          </div>
+          <div class="ticker-item">
+            🎓 Express your interest in our upcoming programme DAMP+
+            <span class="click-badge"
+              >Express your interest in DAMP+ &rarr;</span
+            >
+          </div>
+          <div class="ticker-item">
+            🎓 Express your interest in our upcoming programme DAMP+
+            <span class="click-badge"
+              >Express your interest in DAMP+ &rarr;</span
+            >
+          </div>
         </div>
-        <div class="pledge-video-frame">
-          <video
-            controls
-            playsinline
-            preload="metadata"
-            aria-label="TimeBank introduction video preview"
-          >
-            <source
-              src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
-              type="video/mp4"
-            />
-            Your browser does not support HTML video.
-          </video>
-        </div>
-        <p class="pledge-video-note">
-          Temporary sample video for testing. Replace this video URL with the
-          official TimeBank introduction when it is ready.
-        </p>
       </div>
-    </section>
+    </a>
 
     <!-- <style>
   .nav-cta-container {
