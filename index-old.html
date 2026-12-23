@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IITB Alumni TimeBank</title>
+    <link rel="icon" type="image/png" href="./assets/icon.png" />
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script type="module" crossorigin src="./assets/index-vurwWSU4.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/runtime-fvWO6ccx.js" />
+    <link rel="stylesheet" crossorigin href="./assets/runtime-9udVCPly.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-row header-top">
+        <a
+          class="logo logo-full"
+          href="#top"
+          aria-label="IITB Alumni Time-Bank"
+          data-home
+        >
+          <img
+            class="logo-image"
+            src="./assets/logo.svg"
+            alt="IITB Alumni TimeBank logo"
+          />
+        </a>
+        <div class="header-tagline">Converting Time into Collective Impact</div>
+        <div class="header-actions">
+          <div class="header-actions-top">
+            <button
+              class="icon-button hidden"
+              data-signout-icon
+              aria-label="Sign out"
+              title="Sign out"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M9 6H5.5a2.5 2.5 0 0 0-2.5 2.5v7A2.5 2.5 0 0 0 5.5 18H9"
+                ></path>
+                <path d="M16 12H7.5"></path>
+                <path d="M13 9l3 3-3 3"></path>
+              </svg>
+            </button>
+            <div
+              class="gsi-button gsi-button-header"
+              data-gsi-button="header"
+              data-gsi-size="medium"
+              data-gsi-text="signin"
+            ></div>
+            <div class="account-chip hidden" data-account-chip>
+              <span class="account-email" data-account-email></span>
+              <button
+                class="btn-link btn-signout"
+                data-signout
+                aria-label="Sign out"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M9 6H5.5a2.5 2.5 0 0 0-2.5 2.5v7A2.5 2.5 0 0 0 5.5 18H9"
+                  ></path>
+                  <path d="M16 12H7.5"></path>
+                  <path d="M13 9l3 3-3 3"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="header-actions-bottom">
+            <button
+              class="icon-button hidden"
+              data-home
+              aria-label="Back to homepage"
+              title="Back to homepage"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 11.5L12 4l9 7.5"></path>
+                <path d="M5.5 10.5V20h5.5v-5h2v5h5.5v-9.5"></path>
+              </svg>
+            </button>
+            <button
+              class="icon-button menu-button"
+              data-menu-toggle
+              aria-label="Open menu"
+              title="Menu"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 7h16"></path>
+                <path d="M4 12h16"></path>
+                <path d="M4 17h16"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="menu-panel hidden" data-menu-panel></div>
+        </div>
+      </div>
+      <div class="header-row header-bottom" data-landing-nav>
+        <nav class="site-nav">
+          <button class="nav-cta hidden" type="button" data-contrib-link>
+            Your contributions
+          </button>
+          <a href="#about">About</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#contribute">Pledge Your Time</a>
+          <a
+            target="_blank"
+            style="color: orangered; font-size: 900"
+            href="./DAMP-PLUS-ChemicalEngineering"
+            >DAMP+</a
+          >
+          <a href="#faq">FAQ</a>
+        </nav>
+      </div>
+    </header>
+
+    <a
+      target="_blank"
+      href="./DAMP-PLUS-ChemicalEngineering"
+      class="ticker-banner-link"
+      aria-label="Express interest in DAMP+ session"
+    >
+      <div class="ticker-wrapper">
+        <style>
+          :root {
+            --accent-orange: #ce5a2b;
+            --accent-dark: #b84e24;
+            --text-white: #ffffff;
+            --font-serif: "Georgia", "Times New Roman", serif;
+            --font-sans:
+              -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+              Arial, sans-serif;
+          }
+
+          .ticker-banner-link {
+            display: block;
+            text-decoration: none;
+            width: 100%;
+            box-sizing: border-box;
+          }
+
+          .ticker-wrapper {
+            width: 100%;
+            overflow: hidden;
+            background: linear-gradient(
+              135deg,
+              var(--accent-orange) 0%,
+              var(--accent-dark) 100%
+            );
+            border-radius: 12px;
+            padding: 14px 0;
+            box-shadow: 0 6px 20px rgba(206, 90, 43, 0.3);
+            display: flex;
+            align-items: center;
+            position: relative;
+            cursor: pointer;
+          }
+
+          .ticker-track {
+            display: flex;
+            width: max-content;
+            animation: scrollInfinite 20s linear infinite;
+          }
+
+          /* Pauses ticker smoothly on hover */
+          .ticker-banner-link:hover .ticker-track {
+            animation-play-state: paused;
+          }
+
+          .ticker-item {
+            font-family: var(--font-serif);
+            font-size: clamp(15px, 2vw, 19px);
+            font-weight: 600;
+            color: var(--text-white);
+            white-space: nowrap;
+            padding: 0 32px;
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+          }
+
+          .click-badge {
+            background-color: #ffffff;
+            color: var(--accent-orange);
+            font-family: var(--font-sans);
+            font-size: 13px;
+            font-weight: 800;
+            padding: 6px 14px;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition:
+              transform 0.2s ease,
+              background-color 0.2s ease;
+          }
+
+          .ticker-banner-link:hover .click-badge {
+            transform: scale(1.05);
+            background-color: #fff8f5;
+          }
+
+          @keyframes scrollInfinite {
+            0% {
+              transform: translateX(0);
+            }
+            100% {
+              transform: translateX(-50%);
+            }
+          }
+        </style>
+
+        <div class="ticker-track">
+          <div class="ticker-item">
+            🎓 Express your interest in our upcoming programme DAMP+
+            <span class="click-badge"
+              >Express your interest in DAMP+ &rarr;</span
+            >
+          </div>
+          <div class="ticker-item">
+            🎓 Express your interest in our upcoming programme DAMP+
+            <span class="click-badge"
+              >Express your interest in DAMP+ &rarr;</span
+            >
+          </div>
+          <div class="ticker-item">
+            🎓 Express your interest in our upcoming programme DAMP+
+            <span class="click-badge"
+              >Express your interest in DAMP+ &rarr;</span
+            >
+          </div>
+          <div class="ticker-item">
+            🎓 Express your interest in our upcoming programme DAMP+
+            <span class="click-badge"
+              >Express your interest in DAMP+ &rarr;</span
+            >
+          </div>
+        </div>
+      </div>
+    </a>
+
+    <!-- <style>
+  .nav-cta-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 10px 0;
+  }
+
+  .nav-cta {
+    display: inline-block;
+    text-decoration: none;
+    perspective: 1000px;
+  }
+
+  .nav-cta .chip-solid {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #ce5a2b 0%, #b84e24 100%);
+    color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 50px;
+    letter-spacing: 0.3px;
+    box-shadow: 0 4px 15px rgba(206, 90, 43, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .nav-cta .chip-solid::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.25),
+      transparent
+    );
+    transition: 0.5s;
+  }
+
+  .nav-cta:hover .chip-solid::before {
+    left: 100%;
+  }
+
+  .nav-cta:hover .chip-solid {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(206, 90, 43, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+
+  .nav-cta:active .chip-solid {
+    transform: translateY(1px);
+    box-shadow: 0 2px 10px rgba(206, 90, 43, 0.3);
+  }
+
+  .nav-cta .cta-arrow {
+    display: inline-block;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .nav-cta:hover .cta-arrow {
+    transform: translateX(5px);
+  }
+</style>
+
+<div class="nav-cta-container">
+  <a class="nav-cta" target="_blank" href="./DAMP-PLUS-ChemicalEngineering">
+    <span class="chip chip-solid">
+      Express your interest in DAMP+ <span class="cta-arrow">→</span>
+    </span>
+  </a>
+</div> -->
+
+    <div
+      id="busy-overlay"
+      class="busy-overlay hidden"
+      role="status"
+      aria-live="polite"
+    >
+      <div class="busy-card">
+        <div class="spinner"></div>
+        <div id="busy-message">Signing you in…</div>
+      </div>
+    </div>
+
+    <div
+      id="signout-modal"
+      class="modal hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="signout-title"
+    >
+      <div class="modal-card">
+        <h3 id="signout-title">Sign out?</h3>
+        <p>
+          We will end your session on this device. You can sign back in anytime.
+        </p>
+        <div class="modal-actions">
+          <button class="btn-outline" type="button" data-signout-cancel>
+            Cancel
+          </button>
+          <button class="btn-primary" type="button" data-signout-confirm>
+            Sign out
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="view-landing" class="page">
+      <main id="top">
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">An IITBAA Initiative</p>
+            <h1>Give back to IIT Bombay. One hour at a time.</h1>
+            <p class="lead">
+              Share your expertise, contribute your time, solve student needs,
+              and strengthen the IITB ecosystem through focused, high-impact
+              sessions.<br />
+              <strong>Pledge your time NOW!</strong>
+            </p>
+            <div class="hero-actions" data-auth-panel>
+              <div class="gsi-wrap">
+                <div class="gsi-button" data-gsi-button="hero"></div>
+              </div>
+              <p class="signin-note">
+                Prefer your IITB Alumni account
+                <span class="signin-domain">@iitbombay.org</span> if available.
+              </p>
+            </div>
+          </div>
+          <div class="hero-card">
+            <div class="hero-card-title">Who is this for?</div>
+            <div class="hero-card-grid">
+              <div>
+                <h3>Alumni contributors</h3>
+                <p>Offer mentorship, guidance, and specialist expertise.</p>
+              </div>
+              <div>
+                <h3>Students, Faculty, Staff, Alumni</h3>
+                <p>Request help for projects, research, and career growth.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="about" class="section">
+          <div class="section-header">
+            <p class="eyebrow">Converting Time into Collective Impact</p>
+            <h2>What is the Alumni TimeBank?</h2>
+            <p>
+              A structured platform that transforms Alumni donated TIME into
+              impact: connecting alumni experience with student, faculty, and
+              institutional needs to create enduring value for IIT Bombay.
+            </p>
+          </div>
+          <div class="info-grid">
+            <div class="info-card">
+              <h3>For alumni contributors</h3>
+              <ul>
+                <li>A unified, easy-to-use platform for engagement</li>
+                <li>Mentor across disciplines</li>
+                <li>Remote or in-person</li>
+                <li>Recognition</li>
+              </ul>
+            </div>
+            <div class="info-card">
+              <h3>For students, faculty, staff, and alumni</h3>
+              <p class="info-note">
+                Including student clubs, institute offices, and academic
+                centers.
+              </p>
+              <ul>
+                <li>Access to alumni insights</li>
+                <li>Expert guidance</li>
+                <li>Zero-cost support</li>
+                <li>Curated matching</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="how-it-works" class="section section-alt">
+          <div class="section-header">
+            <p class="eyebrow">How it works</p>
+            <h2>Three simple steps</h2>
+            <p>
+              From registration to connection, the process is streamlined and
+              human-led.
+            </p>
+          </div>
+          <div class="steps">
+            <div class="step-card">
+              <div class="step-index">1</div>
+              <h3>Register your details</h3>
+              <p>Share your background and the expertise you can offer.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-index">2</div>
+              <h3>Curated matching</h3>
+              <p>Our team aligns requests with the right alumni match.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-index">3</div>
+              <h3>Connect & engage</h3>
+              <p>Meet online, or in person to deliver impact.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="contribute" class="section">
+          <div class="section-header">
+            <h2>Ways you can contribute</h2>
+            <p>Pick as many areas of interest.</p>
+          </div>
+          <ul class="contribute-list" data-taxonomy-list></ul>
+          <div class="cta-strip" data-auth-panel>
+            <h3>Ready to donate time?</h3>
+            <div class="gsi-wrap">
+              <div class="gsi-button" data-gsi-button="footer"></div>
+            </div>
+            <p class="signin-note">
+              Prefer your IITB Alumni account
+              <span class="signin-domain">@iitbombay.org</span> if available.
+            </p>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <p class="eyebrow">Trust & privacy</p>
+            <h2>Built on trust</h2>
+            <p>Your data is protected and your participation is vetted.</p>
+          </div>
+          <div class="info-grid">
+            <div class="info-card">
+              <h3>IITB-only verified</h3>
+              <p>
+                Only verified IITB alumni and current students/faculty/staff can
+                participate.
+              </p>
+            </div>
+            <div class="info-card">
+              <h3>Curated matching</h3>
+              <p>Every match is reviewed for relevance and quality.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="faq" class="section section-alt">
+          <div class="section-header">
+            <p class="eyebrow">FAQ</p>
+            <h2>Common questions</h2>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>What is the minimum time commitment?</summary>
+              <p>
+                Even a few hours matter. Short-term, light touch engagement time
+                pledge options are available – average less than an hour a
+                month.
+              </p>
+            </details>
+            <details>
+              <summary>Can sessions be remote?</summary>
+              <p>
+                <b>Yes</b>, there are programs where remote time contributions
+                are welcomed & accepted. Please mark your constraints and we can
+                match you accordingly.
+              </p>
+            </details>
+            <details>
+              <summary>Is there any fee involved?</summary>
+              <p>No. This is a volunteer-driven initiative with zero fees.</p>
+            </details>
+            <details>
+              <summary>Who runs this initiative?</summary>
+              <p>
+                The TimeBank Manager (IITBAA employee), alumni volunteers in
+                coordination with program co-ordinators.
+              </p>
+            </details>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-brand">
+          <img
+            class="footer-logo"
+            src="./assets/logo.svg"
+            alt="IITB Alumni TimeBank logo"
+          />
+          <div class="footer-wordmark">
+            <h3>IITB Alumni TimeBank</h3>
+            <p><em>Converting Time into Collective Impact.</em></p>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Quick links</h4>
+          <button class="link-button hidden" type="button" data-contrib-link>
+            Your contributions
+          </button>
+          <a href="#about">About</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#contribute">Pledge Your Time</a>
+        </div>
+        <div class="footer-contact">
+          <h4>Contact</h4>
+          <a href="mailto:timebank.iitbaa@iitbombay.org"
+            >timebank.iitbaa@iitbombay.org</a
+          >
+        </div>
+      </footer>
+    </div>
+
+    <div id="view-app" class="hidden"></div>
+  </body>
+</html>
