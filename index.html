@@ -2488,6 +2488,7 @@
         }
 
         .pledge-action {
+          cursor: default;
           display: flex;
           flex-direction: column;
           align-items: center;
@@ -2535,6 +2536,49 @@
           opacity: 0.94;
         }
 
+        .pledge-auth-options {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 12px;
+          width: 100%;
+          margin-top: 9px;
+          padding-top: 12px;
+          border-top: 1px solid rgba(255, 255, 255, 0.28);
+        }
+
+        .pledge-auth-option {
+          display: flex;
+          min-width: 0;
+          flex-direction: column;
+          align-items: center;
+          gap: 6px;
+        }
+
+        .pledge-auth-label {
+          font-size: 12px;
+          font-weight: 800;
+          letter-spacing: 0.02em;
+          opacity: 1;
+        }
+
+        .pledge-auth-option small {
+          color: rgba(255, 255, 255, 0.9);
+          font-size: 10px;
+          line-height: 1.35;
+          text-align: center;
+        }
+
+        .pledge-gsi-button {
+          min-height: 40px;
+          display: flex;
+          justify-content: center;
+          width: 100%;
+        }
+
+        .pledge-gsi-button > div {
+          max-width: 100%;
+        }
+
         .pledge-video-card {
           display: flex;
           flex-direction: column;
@@ -2571,20 +2615,26 @@
 
         .pledge-video-frame {
           position: relative;
+          width: 100%;
           flex: 1;
-          min-height: 250px;
+          min-height: 0;
+          aspect-ratio: 16 / 9;
           overflow: hidden;
           border-radius: 13px;
           background: #14283b;
           box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
         }
 
-        .pledge-video-frame video {
+        .pledge-video-frame video,
+        .pledge-video-frame iframe {
+          position: absolute;
+          inset: 0;
           display: block;
           width: 100%;
           height: 100%;
-          min-height: 250px;
-          object-fit: cover;
+          min-height: 0;
+          border: 0;
+          object-fit: contain;
           background: #14283b;
         }
 
@@ -2611,9 +2661,17 @@
             min-height: 0;
           }
 
-          .pledge-video-frame,
-          .pledge-video-frame video {
-            min-height: 220px;
+          .pledge-video-frame {
+            min-height: 0;
+            aspect-ratio: 16 / 9;
+          }
+
+          .pledge-auth-options {
+            grid-template-columns: minmax(0, 1fr);
+          }
+
+          .pledge-video-frame iframe {
+            min-height: 0;
           }
         }
 
@@ -2632,10 +2690,36 @@
           afresh and pledge your hours for 2027.
         </p>
         <p class="pledge-tagline">Reset. Recommit. Make an Impact.</p>
-        <a class="pledge-action" href="#contribute">
+        <div
+          class="pledge-action"
+          aria-label="Choose an account to pledge your hours"
+        >
           <strong>PLEDGE YOUR HOURS FOR 2027</strong>
-          <span>Join the TimeBank movement</span>
-        </a>
+          <span
+            >Join the TimeBank movement — choose how you want to sign in</span
+          >
+          <div class="pledge-auth-options">
+            <div class="pledge-auth-option">
+              <span class="pledge-auth-label">Gmail / Google account</span>
+              <div
+                class="gsi-button pledge-gsi-button"
+                data-gsi-button="pledge-gmail"
+                data-gsi-size="medium"
+                data-gsi-text="continue_with"
+              ></div>
+            </div>
+            <div class="pledge-auth-option">
+              <span class="pledge-auth-label">IITB Alumni account</span>
+              <div
+                class="gsi-button pledge-gsi-button"
+                data-gsi-button="pledge-iitb"
+                data-gsi-size="medium"
+                data-gsi-text="continue_with"
+              ></div>
+              <small>Use your @iitbombay.org Google Workspace account.</small>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="pledge-video-card">
@@ -2644,23 +2728,15 @@
           <span class="pledge-video-label">Intro video</span>
         </div>
         <div class="pledge-video-frame">
-          <video
-            controls
-            playsinline
-            preload="metadata"
-            aria-label="TimeBank introduction video preview"
-          >
-            <source
-              src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
-              type="video/mp4"
-            />
-            Your browser does not support HTML video.
-          </video>
+          <iframe
+            src="https://drive.google.com/file/d/1Pyt2CIXbe9aqIxldVQJCzv_eQslfbw2N/preview"
+            title="IIT Bombay TimeBank introduction video"
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allowfullscreen
+            referrerpolicy="strict-origin-when-cross-origin"
+            loading="lazy"
+          ></iframe>
         </div>
-        <p class="pledge-video-note">
-          Temporary sample video for testing. Replace this video URL with the
-          official TimeBank introduction when it is ready.
-        </p>
       </div>
     </section>
 
